@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/server.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": ["bot.py", "config.py", "fonts/**"]
+      }
+    },
+    { "src": "api/session.js", "use": "@vercel/node" },
+    { "src": "api/admin.js", "use": "@vercel/node" },
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
+  ],
+  "routes": [
+    { "src": "/webhook", "dest": "/api/server.py" },
+    { "src": "/set_webhook", "dest": "/api/server.py" },
+    { "src": "/api/search(.*)", "dest": "/api/server.py" },
+    { "src": "/api/admin/push_commands", "dest": "/api/server.py" },
+    { "src": "/api/bot_username", "dest": "/api/server.py" },
+    { "src": "/api/session(.*)", "dest": "/api/session.js" },
+    { "src": "/api/admin(.*)", "dest": "/api/admin.js" },
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/admin", "dest": "/admin.html" },
+    { "src": "/admin/(.*)", "dest": "/admin.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

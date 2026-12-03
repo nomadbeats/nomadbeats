@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #f0f0f3;
+    --bg-secondary: #e0e5ec;
+    --card-bg: rgba(240, 240, 243, 0.8);
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --accent: #ff3333;
+    --border-color: rgba(0, 0, 0, 0.05);
+    
+    --shadow-neu: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.8);
+    --shadow-neu-inset: inset 6px 6px 12px rgba(163, 177, 198, 0.5), inset -6px -6px 12px rgba(255, 255, 255, 0.8);
+  }
+
+  :root.dark {
+    --bg-primary: #000000;
+    --bg-secondary: #121212;
+    --card-bg: rgba(18, 18, 18, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+    --accent: #ff3333;
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --shadow-neu: 8px 8px 16px rgba(0, 0, 0, 0.9), -8px -8px 16px rgba(255, 255, 255, 0.05);
+    --shadow-neu-inset: inset 6px 6px 12px rgba(0, 0, 0, 0.9), inset -6px -6px 12px rgba(255, 255, 255, 0.05);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@theme {
+  --color-brand-bg: var(--bg-primary);
+  --color-brand-bg-sec: var(--bg-secondary);
+  --color-brand-card: var(--card-bg);
+  --color-brand-text: var(--text-primary);
+  --color-brand-text-sec: var(--text-secondary);
+  --color-brand-accent: var(--accent);
+  --color-brand-border: var(--border-color);
+  --color-purple-accent: #7c3aed;
+  --color-pink-accent: #ff006e;
+
+  --animate-spin-slow: spin-slow 20s linear infinite;
+  --animate-pulse-beat: pulse-beat 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.glass-panel {
+  background-color: var(--color-brand-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-brand-border);
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hidden-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
